@@ -2,17 +2,15 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 import time
-from Tokenizer.RegexTokenizer import RegexTok
 
 start = time.perf_counter()
 
 # hyperparameters
 batch_size = 64 # number of instances processed in parallel
 block_size = 256 # maximum context length for predictions
-layers = 4 # Number of times each block of transformer is stacked
-training_iters = 15000 # Number of times we run training
-learning_rate = 3e-5 # learning rate for our optimizer(how aggresively the .grad is changed.)
-lr_weight_decay = 0.1 # default 0.01
+layers = 6 # Number of times each block of transformer is stacked
+training_iters = 5000 # Number of times we run training
+learning_rate = 3e-4 # learning rate for our optimizer(how aggresively the .grad is changed.)
 eval_interval = 500 
 eval_iters = 200
 n_embd = 384
@@ -30,18 +28,17 @@ with open("data\\shakesphere-tiny.txt", 'r', encoding="utf-8") as f:
         text = f.read()
 
 # All the unique characters that occur in our data
-#chars = sorted(list(set(text)))
-vocab_size = 6000
+chars = sorted(list(set(text)))
+vocab_size = len(chars)
 
 # Tokenizer
-tok = RegexTok("Shakesphere-tk2-6000")
-# strtoint = {charc: i for i, charc in enumerate(chars)}
-# inttostr = {i: charc for i, charc in enumerate(chars)}
-# encode = lambda s: [strtoint[c] for c in s]
-# decode = lambda i: "".join([inttostr[n] for n in i])
+strtoint = {charc: i for i, charc in enumerate(chars)}
+inttostr = {i: charc for i, charc in enumerate(chars)}
+encode = lambda s: [strtoint[c] for c in s]
+decode = lambda i: "".join([inttostr[n] for n in i])
 
 # Data: Train and test splits
-data_tokens = torch.tensor(tok.encode(text), dtype=torch.long)
+data_tokens = torch.tensor(encode(text), dtype=torch.long)
 n = int(0.9 * len(data_tokens))
 train_data = data_tokens[:n]
 val_data = data_tokens[n:]
@@ -213,16 +210,17 @@ model = BigramLanguageModel()
 m = model.to(device)
 
 # create a pytorch Optimizer
-optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=lr_weight_decay)
+optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
 # training
 for steps in range(training_iters):
 
         if steps % eval_interval == 0:
                 esm_losses = estimate_loss()
-                s = f"Step {steps}: train loss: {esm_losses['train']:.4f}, val loss: {esm_losses['val']:.4f} \n"
-                text_gen = text_gen + s
+                s = f"Step {steps}: train loss: {esm_losses['train']:.4f}, val loss: {esm_losses['val']:.4f}"
                 print(s)
+
+                text_gen = text_gen + s + " \n"
         
         x_batch, y_batch = get_batch('train') # getting a new batch of datta
 
@@ -232,18 +230,18 @@ for steps in range(training_iters):
         optimizer.step() # using the gradients to update our parameters, loops through the list of tensors. Altering each weight value according to it's '.grad'
 
 esm_losses = estimate_loss()
-s = f"Step {steps}: train loss: {esm_losses['train']:.4f}, val loss: {esm_losses['val']:.4f} \n"
-text_gen = text_gen + s
+s = f"Step {steps}: train loss: {esm_losses['train']:.4f}, val loss: {esm_losses['val']:.4f}"
+text_gen = text_gen + s + " \n"
 print(s)
-
 print(loss.item())
+
 context = torch.zeros((1,1), dtype=torch.long, device=device) # 1 x 1 tensor which contains a 0, to kick off the generation.
-text_dec = tok.decode(m.generate(context, max_new_tokens=10000)[0].tolist())
+text_dec = decode(m.generate(context, max_new_tokens=10000)[0].tolist())
 text_gen = text_gen + str(loss.item()) + "\n" + text_dec
 
 print(text_dec[-200:])
 
-with open("output-logs\\gpt\\6l6h_384_64T64B_decaygpt.txt", "w+") as f:
+with open("output-logs\\gpt\\6l6h_384_256T64B_gpt_Shakespeare-1k.txt", "w+") as f:
         f.write(text_gen)
 
 checkpoint = time.perf_counter()
