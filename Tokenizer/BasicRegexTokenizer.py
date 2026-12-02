@@ -1,7 +1,7 @@
 import time
 import regex as re
 from pathlib import Path
-from BaseTokenizer import BaseTok
+from Tokenizer.BaseTokenizer import BaseTok
 
 class RegexTokenizer(BaseTok):
         def __init__(self):

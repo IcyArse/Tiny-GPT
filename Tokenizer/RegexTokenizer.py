@@ -3,7 +3,7 @@ import regex as re
 import time
 from pathlib import Path
 from collections import Counter
-from BaseTokenizer import BaseTok
+from Tokenizer.BaseTokenizer import BaseTok
 
 class RegexTok(BaseTok):
         def __init__(self, name: str=None, pattern=None):

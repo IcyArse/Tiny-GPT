@@ -1,6 +1,6 @@
 import time
 from pathlib import Path
-from BaseTokenizer import BaseTok
+from Tokenizer.BaseTokenizer import BaseTok
 
 class TokenizerBasic(BaseTok):
         def __init__(self):
