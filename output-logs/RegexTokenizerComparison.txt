@@ -1,0 +1,554 @@
+# Comparison of Merges and Vocab between regex tokenizer and and optimized regex tokenizer(adv)
+# MERGES:
+
+Normal: (104, 101) : 256   Adv: (104, 101) : 256
+Normal: (32, 116) : 257   Adv: (32, 116) : 257
+Normal: (32, 97) : 258   Adv: (32, 97) : 258
+Normal: (32, 115) : 259   Adv: (32, 115) : 259
+Normal: (110, 100) : 260   Adv: (110, 100) : 260
+Normal: (32, 119) : 261   Adv: (32, 119) : 261
+Normal: (257, 256) : 262   Adv: (257, 256) : 262
+Normal: (101, 100) : 263   Adv: (101, 100) : 263
+Normal: (258, 260) : 264   Adv: (258, 260) : 264
+Normal: (257, 111) : 265   Adv: (257, 111) : 265
+Normal: (32, 98) : 266   Adv: (32, 98) : 266
+Normal: (105, 110) : 267   Adv: (105, 110) : 267
+Normal: (32, 104) : 268   Adv: (32, 104) : 268
+Normal: (261, 97) : 269   Adv: (261, 97) : 269
+Normal: (114, 101) : 270   Adv: (114, 101) : 270
+Normal: (32, 102) : 271   Adv: (32, 102) : 271
+Normal: (111, 117) : 272   Adv: (111, 117) : 272
+Normal: (105, 116) : 273   Adv: (105, 116) : 273
+Normal: (32, 108) : 274   Adv: (32, 108) : 274
+Normal: (32, 99) : 275   Adv: (32, 99) : 275
+Normal: (32, 100) : 276   Adv: (32, 100) : 276
+Normal: (101, 114) : 277   Adv: (101, 114) : 277
+Normal: (32, 256) : 278   Adv: (32, 256) : 278
+Normal: (32, 109) : 279   Adv: (32, 109) : 279
+Normal: (32, 112) : 280   Adv: (32, 112) : 280
+Normal: (269, 115) : 281   Adv: (269, 115) : 281
+Normal: (111, 109) : 282   Adv: (111, 109) : 282
+Normal: (32, 84) : 283   Adv: (32, 84) : 283
+Normal: (32, 111) : 284   Adv: (32, 111) : 284
+Normal: (97, 121) : 285   Adv: (97, 121) : 285
+Normal: (97, 114) : 286   Adv: (97, 114) : 286
+Normal: (105, 115) : 287   Adv: (105, 115) : 287
+Normal: (267, 103) : 288   Adv: (267, 103) : 288
+Normal: (105, 108) : 289   Adv: (105, 108) : 289
+Normal: (32, 103) : 290   Adv: (32, 103) : 290
+Normal: (105, 100) : 291   Adv: (105, 100) : 291
+Normal: (97, 116) : 292   Adv: (97, 116) : 292
+Normal: (46, 10) : 293   Adv: (46, 10) : 293
+Normal: (101, 110) : 294   Adv: (101, 110) : 294
+Normal: (32, 110) : 295   Adv: (32, 110) : 295
+Normal: (259, 97) : 296   Adv: (259, 97) : 296
+Normal: (268, 97) : 297   Adv: (268, 97) : 297
+Normal: (32, 83) : 298   Adv: (32, 83) : 298
+Normal: (283, 256) : 299   Adv: (283, 256) : 299
+Normal: (97, 110) : 300   Adv: (97, 110) : 300
+Normal: (105, 109) : 301   Adv: (105, 109) : 301
+Normal: (111, 114) : 302   Adv: (111, 114) : 302
+Normal: (111, 110) : 303   Adv: (111, 110) : 303
+Normal: (32, 273) : 304   Adv: (32, 273) : 304
+Normal: (257, 104) : 305   Adv: (257, 104) : 305
+Normal: (108, 108) : 306   Adv: (108, 108) : 306
+Normal: (108, 101) : 307   Adv: (108, 101) : 307
+Normal: (32, 72) : 308   Adv: (32, 72) : 308
+Normal: (278, 114) : 309   Adv: (278, 114) : 309
+Normal: (111, 116) : 310   Adv: (111, 116) : 310
+Normal: (101, 116) : 311   Adv: (101, 116) : 311
+Normal: (105, 114) : 312   Adv: (105, 114) : 312
+Normal: (298, 256) : 313   Adv: (298, 256) : 313
+Normal: (308, 101) : 314   Adv: (308, 101) : 314
+Normal: (101, 115) : 315   Adv: (101, 115) : 315
+Normal: (101, 260) : 316   Adv: (101, 260) : 316
+Normal: (32, 267) : 317   Adv: (32, 267) : 317
+Normal: (118, 277) : 318   Adv: (118, 277) : 318
+Normal: (117, 116) : 319   Adv: (117, 116) : 319
+Normal: (111, 119) : 320   Adv: (111, 119) : 320
+Normal: (299, 121) : 321   Adv: (299, 121) : 321
+Normal: (99, 107) : 322   Adv: (99, 107) : 322
+Normal: (32, 117) : 323   Adv: (32, 117) : 323
+Normal: (108, 100) : 324   Adv: (108, 100) : 324
+Normal: (289, 121) : 325   Adv: (289, 121) : 325
+Normal: (32, 121) : 326   Adv: (32, 121) : 326
+Normal: (111, 111) : 327   Adv: (111, 111) : 327
+Normal: (296, 291) : 328   Adv: (296, 291) : 328
+Normal: (105, 103) : 329   Adv: (105, 103) : 329
+Normal: (101, 120) : 330   Adv: (101, 120) : 330
+Normal: (32, 114) : 331   Adv: (32, 114) : 331
+Normal: (97, 109) : 332   Adv: (97, 109) : 332
+Normal: (266, 101) : 333   Adv: (266, 101) : 333
+Normal: (32, 34) : 334   Adv: (32, 34) : 334
+Normal: (259, 116) : 335   Adv: (259, 116) : 335
+Normal: (99, 101) : 336   Adv: (99, 101) : 336
+Normal: (32, 73) : 337   Adv: (32, 73) : 337
+Normal: (259, 256) : 338   Adv: (259, 256) : 338
+Normal: (112, 112) : 339   Adv: (112, 112) : 339
+Normal: (107, 101) : 340   Adv: (107, 101) : 340
+Normal: (273, 104) : 341   Adv: (273, 104) : 341
+Normal: (76, 325) : 342   Adv: (76, 325) : 342
+Normal: (118, 101) : 343   Adv: (118, 101) : 343
+Normal: (261, 341) : 344   Adv: (261, 341) : 344
+Normal: (79, 110) : 345   Adv: (79, 110) : 345
+Normal: (284, 110) : 346   Adv: (284, 110) : 346
+Normal: (114, 105) : 347   Adv: (114, 105) : 347
+Normal: (284, 102) : 348   Adv: (284, 102) : 348
+Normal: (107, 263) : 349   Adv: (107, 263) : 349
+Normal: (326, 272) : 350   Adv: (326, 272) : 350
+Normal: (268, 287) : 351   Adv: (268, 287) : 351
+Normal: (280, 108) : 352   Adv: (280, 108) : 352
+Normal: (102, 116) : 353   Adv: (102, 116) : 353
+Normal: (259, 111) : 354   Adv: (259, 111) : 354
+Normal: (110, 116) : 355   Adv: (110, 116) : 355
+Normal: (97, 100) : 356   Adv: (97, 100) : 356
+Normal: (318, 121) : 357   Adv: (318, 121) : 357
+Normal: (276, 285) : 358   Adv: (276, 285) : 358
+Normal: (305, 292) : 359   Adv: (305, 292) : 359
+Normal: (323, 112) : 360   Adv: (323, 112) : 360
+Normal: (32, 342) : 361   Adv: (32, 342) : 361
+Normal: (352, 285) : 362   Adv: (352, 285) : 362
+Normal: (101, 108) : 363   Adv: (101, 108) : 363
+Normal: (297, 100) : 364   Adv: (297, 100) : 364
+Normal: (115, 116) : 365   Adv: (115, 116) : 365
+Normal: (262, 121) : 366   Adv: (262, 121) : 366
+Normal: (330, 116) : 367   Adv: (330, 116) : 367
+Normal: (279, 282) : 368   Adv: (279, 282) : 368
+Normal: (261, 101) : 369   Adv: (261, 101) : 369
+Normal: (271, 302) : 370   Adv: (271, 302) : 370
+Normal: (32, 101) : 371   Adv: (32, 101) : 371
+Normal: (109, 121) : 372   Adv: (109, 121) : 372
+Normal: (117, 110) : 373   Adv: (117, 110) : 373
+Normal: (272, 324) : 374   Adv: (272, 324) : 374
+Normal: (32, 66) : 375   Adv: (32, 66) : 375
+Normal: (39, 115) : 376   Adv: (39, 115) : 376
+Normal: (111, 353) : 377   Adv: (111, 353) : 377
+Normal: (60, 124) : 378   Adv: (60, 124) : 378
+Normal: (316, 377) : 379   Adv: (316, 377) : 379
+Normal: (379, 367) : 380   Adv: (379, 367) : 380
+Normal: (124, 62) : 381   Adv: (124, 62) : 381
+Normal: (381, 10) : 382   Adv: (381, 10) : 382
+Normal: (84, 256) : 383   Adv: (84, 256) : 383
+Normal: (274, 105) : 384   Adv: (274, 105) : 384
+Normal: (297, 339) : 385   Adv: (297, 339) : 385
+Normal: (99, 104) : 386   Adv: (99, 104) : 386
+Normal: (294, 116) : 387   Adv: (294, 116) : 387
+Normal: (273, 116) : 388   Adv: (273, 116) : 388
+Normal: (269, 355) : 389   Adv: (269, 355) : 389
+Normal: (259, 104) : 390   Adv: (259, 104) : 390
+Normal: (272, 116) : 391   Adv: (272, 116) : 391
+Normal: (256, 114) : 392   Adv: (256, 114) : 392
+Normal: (276, 111) : 393   Adv: (276, 111) : 393
+Normal: (295, 310) : 394   Adv: (295, 310) : 394
+Normal: (282, 101) : 395   Adv: (282, 101) : 395
+Normal: (32, 357) : 396   Adv: (32, 357) : 396
+Normal: (108, 121) : 397   Adv: (108, 121) : 397
+Normal: (97, 306) : 398   Adv: (97, 306) : 398
+Normal: (272, 260) : 399   Adv: (272, 260) : 399
+
+
+
+# VOCAB:
+
+Normal: 0 : b'\x00'   Adv: 0 : b'\x00'
+Normal: 1 : b'\x01'   Adv: 1 : b'\x01'
+Normal: 2 : b'\x02'   Adv: 2 : b'\x02'
+Normal: 3 : b'\x03'   Adv: 3 : b'\x03'
+Normal: 4 : b'\x04'   Adv: 4 : b'\x04'
+Normal: 5 : b'\x05'   Adv: 5 : b'\x05'
+Normal: 6 : b'\x06'   Adv: 6 : b'\x06'
+Normal: 7 : b'\x07'   Adv: 7 : b'\x07'
+Normal: 8 : b'\x08'   Adv: 8 : b'\x08'
+Normal: 9 : b'\t'   Adv: 9 : b'\t'
+Normal: 10 : b'\n'   Adv: 10 : b'\n'
+Normal: 11 : b'\x0b'   Adv: 11 : b'\x0b'
+Normal: 12 : b'\x0c'   Adv: 12 : b'\x0c'
+Normal: 13 : b'\r'   Adv: 13 : b'\r'
+Normal: 14 : b'\x0e'   Adv: 14 : b'\x0e'
+Normal: 15 : b'\x0f'   Adv: 15 : b'\x0f'
+Normal: 16 : b'\x10'   Adv: 16 : b'\x10'
+Normal: 17 : b'\x11'   Adv: 17 : b'\x11'
+Normal: 18 : b'\x12'   Adv: 18 : b'\x12'
+Normal: 19 : b'\x13'   Adv: 19 : b'\x13'
+Normal: 20 : b'\x14'   Adv: 20 : b'\x14'
+Normal: 21 : b'\x15'   Adv: 21 : b'\x15'
+Normal: 22 : b'\x16'   Adv: 22 : b'\x16'
+Normal: 23 : b'\x17'   Adv: 23 : b'\x17'
+Normal: 24 : b'\x18'   Adv: 24 : b'\x18'
+Normal: 25 : b'\x19'   Adv: 25 : b'\x19'
+Normal: 26 : b'\x1a'   Adv: 26 : b'\x1a'
+Normal: 27 : b'\x1b'   Adv: 27 : b'\x1b'
+Normal: 28 : b'\x1c'   Adv: 28 : b'\x1c'
+Normal: 29 : b'\x1d'   Adv: 29 : b'\x1d'
+Normal: 30 : b'\x1e'   Adv: 30 : b'\x1e'
+Normal: 31 : b'\x1f'   Adv: 31 : b'\x1f'
+Normal: 32 : b' '   Adv: 32 : b' '
+Normal: 33 : b'!'   Adv: 33 : b'!'
+Normal: 34 : b'"'   Adv: 34 : b'"'
+Normal: 35 : b'#'   Adv: 35 : b'#'
+Normal: 36 : b'$'   Adv: 36 : b'$'
+Normal: 37 : b'%'   Adv: 37 : b'%'
+Normal: 38 : b'&'   Adv: 38 : b'&'
+Normal: 39 : b"'"   Adv: 39 : b"'"
+Normal: 40 : b'('   Adv: 40 : b'('
+Normal: 41 : b')'   Adv: 41 : b')'
+Normal: 42 : b'*'   Adv: 42 : b'*'
+Normal: 43 : b'+'   Adv: 43 : b'+'
+Normal: 44 : b','   Adv: 44 : b','
+Normal: 45 : b'-'   Adv: 45 : b'-'
+Normal: 46 : b'.'   Adv: 46 : b'.'
+Normal: 47 : b'/'   Adv: 47 : b'/'
+Normal: 48 : b'0'   Adv: 48 : b'0'
+Normal: 49 : b'1'   Adv: 49 : b'1'
+Normal: 50 : b'2'   Adv: 50 : b'2'
+Normal: 51 : b'3'   Adv: 51 : b'3'
+Normal: 52 : b'4'   Adv: 52 : b'4'
+Normal: 53 : b'5'   Adv: 53 : b'5'
+Normal: 54 : b'6'   Adv: 54 : b'6'
+Normal: 55 : b'7'   Adv: 55 : b'7'
+Normal: 56 : b'8'   Adv: 56 : b'8'
+Normal: 57 : b'9'   Adv: 57 : b'9'
+Normal: 58 : b':'   Adv: 58 : b':'
+Normal: 59 : b';'   Adv: 59 : b';'
+Normal: 60 : b'<'   Adv: 60 : b'<'
+Normal: 61 : b'='   Adv: 61 : b'='
+Normal: 62 : b'>'   Adv: 62 : b'>'
+Normal: 63 : b'?'   Adv: 63 : b'?'
+Normal: 64 : b'@'   Adv: 64 : b'@'
+Normal: 65 : b'A'   Adv: 65 : b'A'
+Normal: 66 : b'B'   Adv: 66 : b'B'
+Normal: 67 : b'C'   Adv: 67 : b'C'
+Normal: 68 : b'D'   Adv: 68 : b'D'
+Normal: 69 : b'E'   Adv: 69 : b'E'
+Normal: 70 : b'F'   Adv: 70 : b'F'
+Normal: 71 : b'G'   Adv: 71 : b'G'
+Normal: 72 : b'H'   Adv: 72 : b'H'
+Normal: 73 : b'I'   Adv: 73 : b'I'
+Normal: 74 : b'J'   Adv: 74 : b'J'
+Normal: 75 : b'K'   Adv: 75 : b'K'
+Normal: 76 : b'L'   Adv: 76 : b'L'
+Normal: 77 : b'M'   Adv: 77 : b'M'
+Normal: 78 : b'
+N'   Adv: 78 : b'
+N'
+Normal: 79 : b'O'   Adv: 79 : b'O'
+Normal: 80 : b'P'   Adv: 80 : b'P'
+Normal: 81 : b'Q'   Adv: 81 : b'Q'
+Normal: 82 : b'R'   Adv: 82 : b'R'
+Normal: 83 : b'S'   Adv: 83 : b'S'
+Normal: 84 : b'T'   Adv: 84 : b'T'
+Normal: 85 : b'U'   Adv: 85 : b'U'
+Normal: 86 : b'V'   Adv: 86 : b'V'
+Normal: 87 : b'W'   Adv: 87 : b'W'
+Normal: 88 : b'X'   Adv: 88 : b'X'
+Normal: 89 : b'Y'   Adv: 89 : b'Y'
+Normal: 90 : b'Z'   Adv: 90 : b'Z'
+Normal: 91 : b'['   Adv: 91 : b'['
+Normal: 92 : b'\\'   Adv: 92 : b'\\'
+Normal: 93 : b']'   Adv: 93 : b']'
+Normal: 94 : b'^'   Adv: 94 : b'^'
+Normal: 95 : b'_'   Adv: 95 : b'_'
+Normal: 96 : b'`'   Adv: 96 : b'`'
+Normal: 97 : b'a'   Adv: 97 : b'a'
+Normal: 98 : b'b'   Adv: 98 : b'b'
+Normal: 99 : b'c'   Adv: 99 : b'c'
+Normal: 100 : b'd'   Adv: 100 : b'd'
+Normal: 101 : b'e'   Adv: 101 : b'e'
+Normal: 102 : b'f'   Adv: 102 : b'f'
+Normal: 103 : b'g'   Adv: 103 : b'g'
+Normal: 104 : b'h'   Adv: 104 : b'h'
+Normal: 105 : b'i'   Adv: 105 : b'i'
+Normal: 106 : b'j'   Adv: 106 : b'j'
+Normal: 107 : b'k'   Adv: 107 : b'k'
+Normal: 108 : b'l'   Adv: 108 : b'l'
+Normal: 109 : b'm'   Adv: 109 : b'm'
+Normal: 110 : b'n'   Adv: 110 : b'n'
+Normal: 111 : b'o'   Adv: 111 : b'o'
+Normal: 112 : b'p'   Adv: 112 : b'p'
+Normal: 113 : b'q'   Adv: 113 : b'q'
+Normal: 114 : b'r'   Adv: 114 : b'r'
+Normal: 115 : b's'   Adv: 115 : b's'
+Normal: 116 : b't'   Adv: 116 : b't'
+Normal: 117 : b'u'   Adv: 117 : b'u'
+Normal: 118 : b'v'   Adv: 118 : b'v'
+Normal: 119 : b'w'   Adv: 119 : b'w'
+Normal: 120 : b'x'   Adv: 120 : b'x'
+Normal: 121 : b'y'   Adv: 121 : b'y'
+Normal: 122 : b'z'   Adv: 122 : b'z'
+Normal: 123 : b'{'   Adv: 123 : b'{'
+Normal: 124 : b'|'   Adv: 124 : b'|'
+Normal: 125 : b'}'   Adv: 125 : b'}'
+Normal: 126 : b'~'   Adv: 126 : b'~'
+Normal: 127 : b'\x7f'   Adv: 127 : b'\x7f'
+Normal: 128 : b'\x80'   Adv: 128 : b'\x80'
+Normal: 129 : b'\x81'   Adv: 129 : b'\x81'
+Normal: 130 : b'\x82'   Adv: 130 : b'\x82'
+Normal: 131 : b'\x83'   Adv: 131 : b'\x83'
+Normal: 132 : b'\x84'   Adv: 132 : b'\x84'
+Normal: 133 : b'\x85'   Adv: 133 : b'\x85'
+Normal: 134 : b'\x86'   Adv: 134 : b'\x86'
+Normal: 135 : b'\x87'   Adv: 135 : b'\x87'
+Normal: 136 : b'\x88'   Adv: 136 : b'\x88'
+Normal: 137 : b'\x89'   Adv: 137 : b'\x89'
+Normal: 138 : b'\x8a'   Adv: 138 : b'\x8a'
+Normal: 139 : b'\x8b'   Adv: 139 : b'\x8b'
+Normal: 140 : b'\x8c'   Adv: 140 : b'\x8c'
+Normal: 141 : b'\x8d'   Adv: 141 : b'\x8d'
+Normal: 142 : b'\x8e'   Adv: 142 : b'\x8e'
+Normal: 143 : b'\x8f'   Adv: 143 : b'\x8f'
+Normal: 144 : b'\x90'   Adv: 144 : b'\x90'
+Normal: 145 : b'\x91'   Adv: 145 : b'\x91'
+Normal: 146 : b'\x92'   Adv: 146 : b'\x92'
+Normal: 147 : b'\x93'   Adv: 147 : b'\x93'
+Normal: 148 : b'\x94'   Adv: 148 : b'\x94'
+Normal: 149 : b'\x95'   Adv: 149 : b'\x95'
+Normal: 150 : b'\x96'   Adv: 150 : b'\x96'
+Normal: 151 : b'\x97'   Adv: 151 : b'\x97'
+Normal: 152 : b'\x98'   Adv: 152 : b'\x98'
+Normal: 153 : b'\x99'   Adv: 153 : b'\x99'
+Normal: 154 : b'\x9a'   Adv: 154 : b'\x9a'
+Normal: 155 : b'\x9b'   Adv: 155 : b'\x9b'
+Normal: 156 : b'\x9c'   Adv: 156 : b'\x9c'
+Normal: 157 : b'\x9d'   Adv: 157 : b'\x9d'
+Normal: 158 : b'\x9e'   Adv: 158 : b'\x9e'
+Normal: 159 : b'\x9f'   Adv: 159 : b'\x9f'
+Normal: 160 : b'\xa0'   Adv: 160 : b'\xa0'
+Normal: 161 : b'\xa1'   Adv: 161 : b'\xa1'
+Normal: 162 : b'\xa2'   Adv: 162 : b'\xa2'
+Normal: 163 : b'\xa3'   Adv: 163 : b'\xa3'
+Normal: 164 : b'\xa4'   Adv: 164 : b'\xa4'
+Normal: 165 : b'\xa5'   Adv: 165 : b'\xa5'
+Normal: 166 : b'\xa6'   Adv: 166 : b'\xa6'
+Normal: 167 : b'\xa7'   Adv: 167 : b'\xa7'
+Normal: 168 : b'\xa8'   Adv: 168 : b'\xa8'
+Normal: 169 : b'\xa9'   Adv: 169 : b'\xa9'
+Normal: 170 : b'\xaa'   Adv: 170 : b'\xaa'
+Normal: 171 : b'\xab'   Adv: 171 : b'\xab'
+Normal: 172 : b'\xac'   Adv: 172 : b'\xac'
+Normal: 173 : b'\xad'   Adv: 173 : b'\xad'
+Normal: 174 : b'\xae'   Adv: 174 : b'\xae'
+Normal: 175 : b'\xaf'   Adv: 175 : b'\xaf'
+Normal: 176 : b'\xb0'   Adv: 176 : b'\xb0'
+Normal: 177 : b'\xb1'   Adv: 177 : b'\xb1'
+Normal: 178 : b'\xb2'   Adv: 178 : b'\xb2'
+Normal: 179 : b'\xb3'   Adv: 179 : b'\xb3'
+Normal: 180 : b'\xb4'   Adv: 180 : b'\xb4'
+Normal: 181 : b'\xb5'   Adv: 181 : b'\xb5'
+Normal: 182 : b'\xb6'   Adv: 182 : b'\xb6'
+Normal: 183 : b'\xb7'   Adv: 183 : b'\xb7'
+Normal: 184 : b'\xb8'   Adv: 184 : b'\xb8'
+Normal: 185 : b'\xb9'   Adv: 185 : b'\xb9'
+Normal: 186 : b'\xba'   Adv: 186 : b'\xba'
+Normal: 187 : b'\xbb'   Adv: 187 : b'\xbb'
+Normal: 188 : b'\xbc'   Adv: 188 : b'\xbc'
+Normal: 189 : b'\xbd'   Adv: 189 : b'\xbd'
+Normal: 190 : b'\xbe'   Adv: 190 : b'\xbe'
+Normal: 191 : b'\xbf'   Adv: 191 : b'\xbf'
+Normal: 192 : b'\xc0'   Adv: 192 : b'\xc0'
+Normal: 193 : b'\xc1'   Adv: 193 : b'\xc1'
+Normal: 194 : b'\xc2'   Adv: 194 : b'\xc2'
+Normal: 195 : b'\xc3'   Adv: 195 : b'\xc3'
+Normal: 196 : b'\xc4'   Adv: 196 : b'\xc4'
+Normal: 197 : b'\xc5'   Adv: 197 : b'\xc5'
+Normal: 198 : b'\xc6'   Adv: 198 : b'\xc6'
+Normal: 199 : b'\xc7'   Adv: 199 : b'\xc7'
+Normal: 200 : b'\xc8'   Adv: 200 : b'\xc8'
+Normal: 201 : b'\xc9'   Adv: 201 : b'\xc9'
+Normal: 202 : b'\xca'   Adv: 202 : b'\xca'
+Normal: 203 : b'\xcb'   Adv: 203 : b'\xcb'
+Normal: 204 : b'\xcc'   Adv: 204 : b'\xcc'
+Normal: 205 : b'\xcd'   Adv: 205 : b'\xcd'
+Normal: 206 : b'\xce'   Adv: 206 : b'\xce'
+Normal: 207 : b'\xcf'   Adv: 207 : b'\xcf'
+Normal: 208 : b'\xd0'   Adv: 208 : b'\xd0'
+Normal: 209 : b'\xd1'   Adv: 209 : b'\xd1'
+Normal: 210 : b'\xd2'   Adv: 210 : b'\xd2'
+Normal: 211 : b'\xd3'   Adv: 211 : b'\xd3'
+Normal: 212 : b'\xd4'   Adv: 212 : b'\xd4'
+Normal: 213 : b'\xd5'   Adv: 213 : b'\xd5'
+Normal: 214 : b'\xd6'   Adv: 214 : b'\xd6'
+Normal: 215 : b'\xd7'   Adv: 215 : b'\xd7'
+Normal: 216 : b'\xd8'   Adv: 216 : b'\xd8'
+Normal: 217 : b'\xd9'   Adv: 217 : b'\xd9'
+Normal: 218 : b'\xda'   Adv: 218 : b'\xda'
+Normal: 219 : b'\xdb'   Adv: 219 : b'\xdb'
+Normal: 220 : b'\xdc'   Adv: 220 : b'\xdc'
+Normal: 221 : b'\xdd'   Adv: 221 : b'\xdd'
+Normal: 222 : b'\xde'   Adv: 222 : b'\xde'
+Normal: 223 : b'\xdf'   Adv: 223 : b'\xdf'
+Normal: 224 : b'\xe0'   Adv: 224 : b'\xe0'
+Normal: 225 : b'\xe1'   Adv: 225 : b'\xe1'
+Normal: 226 : b'\xe2'   Adv: 226 : b'\xe2'
+Normal: 227 : b'\xe3'   Adv: 227 : b'\xe3'
+Normal: 228 : b'\xe4'   Adv: 228 : b'\xe4'
+Normal: 229 : b'\xe5'   Adv: 229 : b'\xe5'
+Normal: 230 : b'\xe6'   Adv: 230 : b'\xe6'
+Normal: 231 : b'\xe7'   Adv: 231 : b'\xe7'
+Normal: 232 : b'\xe8'   Adv: 232 : b'\xe8'
+Normal: 233 : b'\xe9'   Adv: 233 : b'\xe9'
+Normal: 234 : b'\xea'   Adv: 234 : b'\xea'
+Normal: 235 : b'\xeb'   Adv: 235 : b'\xeb'
+Normal: 236 : b'\xec'   Adv: 236 : b'\xec'
+Normal: 237 : b'\xed'   Adv: 237 : b'\xed'
+Normal: 238 : b'\xee'   Adv: 238 : b'\xee'
+Normal: 239 : b'\xef'   Adv: 239 : b'\xef'
+Normal: 240 : b'\xf0'   Adv: 240 : b'\xf0'
+Normal: 241 : b'\xf1'   Adv: 241 : b'\xf1'
+Normal: 242 : b'\xf2'   Adv: 242 : b'\xf2'
+Normal: 243 : b'\xf3'   Adv: 243 : b'\xf3'
+Normal: 244 : b'\xf4'   Adv: 244 : b'\xf4'
+Normal: 245 : b'\xf5'   Adv: 245 : b'\xf5'
+Normal: 246 : b'\xf6'   Adv: 246 : b'\xf6'
+Normal: 247 : b'\xf7'   Adv: 247 : b'\xf7'
+Normal: 248 : b'\xf8'   Adv: 248 : b'\xf8'
+Normal: 249 : b'\xf9'   Adv: 249 : b'\xf9'
+Normal: 250 : b'\xfa'   Adv: 250 : b'\xfa'
+Normal: 251 : b'\xfb'   Adv: 251 : b'\xfb'
+Normal: 252 : b'\xfc'   Adv: 252 : b'\xfc'
+Normal: 253 : b'\xfd'   Adv: 253 : b'\xfd'
+Normal: 254 : b'\xfe'   Adv: 254 : b'\xfe'
+Normal: 255 : b'\xff'   Adv: 255 : b'\xff'
+Normal: 256 : b'he'   Adv: 256 : b'he'
+Normal: 257 : b' t'   Adv: 257 : b' t'
+Normal: 258 : b' a'   Adv: 258 : b' a'
+Normal: 259 : b' s'   Adv: 259 : b' s'
+Normal: 260 : b'nd'   Adv: 260 : b'nd'
+Normal: 261 : b' w'   Adv: 261 : b' w'
+Normal: 262 : b' the'   Adv: 262 : b' the'
+Normal: 263 : b'ed'   Adv: 263 : b'ed'
+Normal: 264 : b' and'   Adv: 264 : b' and'
+Normal: 265 : b' to'   Adv: 265 : b' to'
+Normal: 266 : b' b'   Adv: 266 : b' b'
+Normal: 267 : b'in'   Adv: 267 : b'in'
+Normal: 268 : b' h'   Adv: 268 : b' h'
+Normal: 269 : b' wa'   Adv: 269 : b' wa'
+Normal: 270 : b're'   Adv: 270 : b're'
+Normal: 271 : b' f'   Adv: 271 : b' f'
+Normal: 272 : b'ou'   Adv: 272 : b'ou'
+Normal: 273 : b'it'   Adv: 273 : b'it'
+Normal: 274 : b' l'   Adv: 274 : b' l'
+Normal: 275 : b' c'   Adv: 275 : b' c'
+Normal: 276 : b' d'   Adv: 276 : b' d'
+Normal: 277 : b'er'   Adv: 277 : b'er'
+Normal: 278 : b' he'   Adv: 278 : b' he'
+Normal: 279 : b' m'   Adv: 279 : b' m'
+Normal: 280 : b' p'   Adv: 280 : b' p'
+Normal: 281 : b' was'   Adv: 281 : b' was'
+Normal: 282 : b'om'   Adv: 282 : b'om'
+Normal: 283 : b' T'   Adv: 283 : b' T'
+Normal: 284 : b' o'   Adv: 284 : b' o'
+Normal: 285 : b'ay'   Adv: 285 : b'ay'
+Normal: 286 : b'ar'   Adv: 286 : b'ar'
+Normal: 287 : b'is'   Adv: 287 : b'is'
+Normal: 288 : b'ing'   Adv: 288 : b'ing'
+Normal: 289 : b'il'   Adv: 289 : b'il'
+Normal: 290 : b' g'   Adv: 290 : b' g'
+Normal: 291 : b'id'   Adv: 291 : b'id'
+Normal: 292 : b'at'   Adv: 292 : b'at'
+Normal: 293 : b'.\n'   Adv: 293 : b'.\n'
+Normal: 294 : b'en'   Adv: 294 : b'en'
+Normal: 295 : b' n'   Adv: 295 : b' n'
+Normal: 296 : b' sa'   Adv: 296 : b' sa'
+Normal: 297 : b' ha'   Adv: 297 : b' ha'
+Normal: 298 : b' S'   Adv: 298 : b' S'
+Normal: 299 : b' The'   Adv: 299 : b' The'
+Normal: 300 : b'an'   Adv: 300 : b'an'
+Normal: 301 : b'im'   Adv: 301 : b'im'
+Normal: 302 : b'or'   Adv: 302 : b'or'
+Normal: 303 : b'on'   Adv: 303 : b'on'
+Normal: 304 : b' it'   Adv: 304 : b' it'
+Normal: 305 : b' th'   Adv: 305 : b' th'
+Normal: 306 : b'll'   Adv: 306 : b'll'
+Normal: 307 : b'le'   Adv: 307 : b'le'
+Normal: 308 : b' H'   Adv: 308 : b' H'
+Normal: 309 : b' her'   Adv: 309 : b' her'
+Normal: 310 : b'ot'   Adv: 310 : b'ot'
+Normal: 311 : b'et'   Adv: 311 : b'et'
+Normal: 312 : b'ir'   Adv: 312 : b'ir'
+Normal: 313 : b' She'   Adv: 313 : b' She'
+Normal: 314 : b' He'   Adv: 314 : b' He'
+Normal: 315 : b'es'   Adv: 315 : b'es'
+Normal: 316 : b'end'   Adv: 316 : b'end'
+Normal: 317 : b' in'   Adv: 317 : b' in'
+Normal: 318 : b'ver'   Adv: 318 : b'ver'
+Normal: 319 : b'ut'   Adv: 319 : b'ut'
+Normal: 320 : b'ow'   Adv: 320 : b'ow'
+Normal: 321 : b' They'   Adv: 321 : b' They'
+Normal: 322 : b'ck'   Adv: 322 : b'ck'
+Normal: 323 : b' u'   Adv: 323 : b' u'
+Normal: 324 : b'ld'   Adv: 324 : b'ld'
+Normal: 325 : b'ily'   Adv: 325 : b'ily'
+Normal: 326 : b' y'   Adv: 326 : b' y'
+Normal: 327 : b'oo'   Adv: 327 : b'oo'
+Normal: 328 : b' said'   Adv: 328 : b' said'
+Normal: 329 : b'ig'   Adv: 329 : b'ig'
+Normal: 330 : b'ex'   Adv: 330 : b'ex'
+Normal: 331 : b' r'   Adv: 331 : b' r'
+Normal: 332 : b'am'   Adv: 332 : b'am'
+Normal: 333 : b' be'   Adv: 333 : b' be'
+Normal: 334 : b' "'   Adv: 334 : b' "'
+Normal: 335 : b' st'   Adv: 335 : b' st'
+Normal: 336 : b'ce'   Adv: 336 : b'ce'
+Normal: 337 : b' I'   Adv: 337 : b' I'
+Normal: 338 : b' she'   Adv: 338 : b' she'
+Normal: 339 : b'pp'   Adv: 339 : b'pp'
+Normal: 340 : b'ke'   Adv: 340 : b'ke'
+Normal: 341 : b'ith'   Adv: 341 : b'ith'
+Normal: 342 : b'Lily'   Adv: 342 : b'Lily'
+Normal: 343 : b've'   Adv: 343 : b've'
+Normal: 344 : b' with'   Adv: 344 : b' with'
+Normal: 345 : b'On'   Adv: 345 : b'On'
+Normal: 346 : b' on'   Adv: 346 : b' on'
+Normal: 347 : b'ri'   Adv: 347 : b'ri'
+Normal: 348 : b' of'   Adv: 348 : b' of'
+Normal: 349 : b'ked'   Adv: 349 : b'ked'
+Normal: 350 : b' you'   Adv: 350 : b' you'
+Normal: 351 : b' his'   Adv: 351 : b' his'
+Normal: 352 : b' pl'   Adv: 352 : b' pl'
+Normal: 353 : b'ft'   Adv: 353 : b'ft'
+Normal: 354 : b' so'   Adv: 354 : b' so'
+Normal: 355 : b'nt'   Adv: 355 : b'nt'
+Normal: 356 : b'ad'   Adv: 356 : b'ad'
+Normal: 357 : b'very'   Adv: 357 : b'very'
+Normal: 358 : b' day'   Adv: 358 : b' day'
+Normal: 359 : b' that'   Adv: 359 : b' that'
+Normal: 360 : b' up'   Adv: 360 : b' up'
+Normal: 361 : b' Lily'   Adv: 361 : b' Lily'
+Normal: 362 : b' play'   Adv: 362 : b' play'
+Normal: 363 : b'el'   Adv: 363 : b'el'
+Normal: 364 : b' had'   Adv: 364 : b' had'
+Normal: 365 : b'st'   Adv: 365 : b'st'
+Normal: 366 : b' they'   Adv: 366 : b' they'
+Normal: 367 : b'ext'   Adv: 367 : b'ext'
+Normal: 368 : b' mom'   Adv: 368 : b' mom'
+Normal: 369 : b' we'   Adv: 369 : b' we'
+Normal: 370 : b' for'   Adv: 370 : b' for'
+Normal: 371 : b' e'   Adv: 371 : b' e'
+Normal: 372 : b'my'   Adv: 372 : b'my'
+Normal: 373 : b'un'   Adv: 373 : b'un'
+Normal: 374 : b'ould'   Adv: 374 : b'ould'
+Normal: 375 : b' B'   Adv: 375 : b' B'
+Normal: 376 : b"'s"   Adv: 376 : b"'s"
+Normal: 377 : b'oft'   Adv: 377 : b'oft'
+Normal: 378 : b'<|'   Adv: 378 : b'<|'
+Normal: 379 : b'endoft'   Adv: 379 : b'endoft'
+Normal: 380 : b'endoftext'   Adv: 380 : b'endoftext'
+Normal: 381 : b'|>'   Adv: 381 : b'|>'
+Normal: 382 : b'|>\n'   Adv: 382 : b'|>\n'
+Normal: 383 : b'The'   Adv: 383 : b'The'
+Normal: 384 : b' li'   Adv: 384 : b' li'
+Normal: 385 : b' happ'   Adv: 385 : b' happ'
+Normal: 386 : b'ch'   Adv: 386 : b'ch'
+Normal: 387 : b'ent'   Adv: 387 : b'ent'
+Normal: 388 : b'itt'   Adv: 388 : b'itt'
+Normal: 389 : b' want'   Adv: 389 : b' want'
+Normal: 390 : b' sh'   Adv: 390 : b' sh'
+Normal: 391 : b'out'   Adv: 391 : b'out'
+Normal: 392 : b'her'   Adv: 392 : b'her'
+Normal: 393 : b' do'   Adv: 393 : b' do'
+Normal: 394 : b' not'   Adv: 394 : b' not'
+Normal: 395 : b'ome'   Adv: 395 : b'ome'
+Normal: 396 : b' very'   Adv: 396 : b' very'
+Normal: 397 : b'ly'   Adv: 397 : b'ly'
+Normal: 398 : b'all'   Adv: 398 : b'all'
+Normal: 399 : b'ound'   Adv: 399 : b'ound'
