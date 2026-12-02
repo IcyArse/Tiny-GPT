@@ -2,19 +2,20 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 import time
+from Tokenizer.RegexTokenizer import RegexTok
 
 start = time.perf_counter()
 
 # hyperparameters
 batch_size = 64 # number of instances processed in parallel
 block_size = 256 # maximum context length for predictions
-layers = 6 # Number of times each block of transformer is stacked
+layers = 4 # Number of times each block of transformer is stacked
 training_iters = 5000 # Number of times we run training
-learning_rate = 3e-4 # learning rate for our optimizer(how aggresively the .grad is changed.)
+learning_rate = 1e-4 # learning rate for our optimizer(how aggresively the .grad is changed.)
 eval_interval = 500 
 eval_iters = 200
 n_embd = 384
-n_attention_heads = 6
+n_attention_heads = 4
 dropout = 0.2 # Value percentage for how many nodes dropout will disengage every forward-backward pass(right now: 20%).
 # -----------------
 
@@ -28,17 +29,13 @@ with open("data\\shakesphere-tiny.txt", 'r', encoding="utf-8") as f:
         text = f.read()
 
 # All the unique characters that occur in our data
-chars = sorted(list(set(text)))
-vocab_size = len(chars)
+vocab_size = 1000
 
 # Tokenizer
-strtoint = {charc: i for i, charc in enumerate(chars)}
-inttostr = {i: charc for i, charc in enumerate(chars)}
-encode = lambda s: [strtoint[c] for c in s]
-decode = lambda i: "".join([inttostr[n] for n in i])
+tok = RegexTok("Shakesphere-tk1-1k")
 
 # Data: Train and test splits
-data_tokens = torch.tensor(encode(text), dtype=torch.long)
+data_tokens = torch.tensor(tok.encode(text), dtype=torch.long)
 n = int(0.9 * len(data_tokens))
 train_data = data_tokens[:n]
 val_data = data_tokens[n:]
@@ -236,7 +233,7 @@ print(s)
 print(loss.item())
 
 context = torch.zeros((1,1), dtype=torch.long, device=device) # 1 x 1 tensor which contains a 0, to kick off the generation.
-text_dec = decode(m.generate(context, max_new_tokens=10000)[0].tolist())
+text_dec = tok.decode(m.generate(context, max_new_tokens=10000)[0].tolist())
 text_gen = text_gen + str(loss.item()) + "\n" + text_dec
 
 print(text_dec[-200:])
