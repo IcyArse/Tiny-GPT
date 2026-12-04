@@ -21,7 +21,7 @@ tok = RegexTok("TinyStories-tk1-10k")
 #                 i += 1
 #                 enc.extend(tok.encode(line))
 
-# np.save("data\\TinyStoriesDataSets\\1B\\1B_Tokens.npy", enc)
+# np.save("data\\TinyStoriesDataSets\\1B\\1B_Tokens.npy", np.array(enc, dtype=np.int32))
 # print("Tokens Saved!")
 
 # print(len(enc))
