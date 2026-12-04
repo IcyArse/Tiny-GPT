@@ -1,4 +1,7 @@
 import pickle
+import json
+from pathlib import Path
+
 class BaseTok():
         def __init__(self):
                 self.tokens = []
@@ -42,3 +45,6 @@ class BaseTok():
                         pickle.dump(self.vocab, f)
                         print("Vocab Saved!")
 
+                with open(f"{folder}\\payload.json", 'w') as f:
+                        data = {"vocab_size": self.vocab_size, "special_tokens": self.special_tokens}
+                        json.dump(data, f, indent=4)

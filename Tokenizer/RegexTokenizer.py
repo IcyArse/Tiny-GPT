@@ -1,9 +1,10 @@
+import json
 import pickle
 import regex as re
 import time
 from pathlib import Path
 from collections import Counter
-from Tokenizer.BaseTokenizer import BaseTok
+from BaseTokenizer import BaseTok
 
 class RegexTok(BaseTok):
         def __init__(self, name: str=None, pattern=None):
@@ -14,19 +15,28 @@ class RegexTok(BaseTok):
                 self.allow_special = False
                 self.special_tokens = {}
                 self.special_tokens_reverse = {}
+                self.vocab_size = None
 
-                self.folder = "tokenizer-instances\\regextok"
+                self.folder = "tokenizer-instances\\regextok" # Folder of all the instances for this tokenizer.
 
                 if name:
                         folder = self.folder + f"\\{name}"
                         folder_p = Path(folder)         
                         if folder_p.is_dir():
-                                self.name = True
+                                self.name = name
                                 with open(f"{folder}\\merges.pkl", 'rb') as f:
                                         self.merges = pickle.load(f)
 
                                 with open(f"{folder}\\vocab.pkl", 'rb') as f:
                                         self.vocab = pickle.load(f)
+
+                                with open(f"{folder}\\payload.json", 'r') as f:
+                                        data = json.load(f)
+
+                                        # These will be present if a tokenizer is trained. 
+                                        self.vocab_size = data["vocab_size"]
+                                        self.special_tokens = data["special_tokens"]
+                                        self.special_tokens_reverse = {k: v for v, k in self.special_tokens.items()}
                         else:
                                 raise ValueError("Tokenizer doesn't exists.")
                 else:
@@ -45,16 +55,16 @@ class RegexTok(BaseTok):
                 return couples
 
         def __merge(self, idx, pair, tokens):
-                new_tokens_Counter = Counter()
+                new_couples_Counter = Counter()
 
                 for ids, freq in tokens.items():
                         new_tokens = tuple(self._merge(idx, pair, ids))
-                        if new_tokens in new_tokens_Counter.keys():
-                                new_tokens_Counter[new_tokens] += freq
+                        if new_tokens in new_couples_Counter.keys():
+                                new_couples_Counter[new_tokens] += freq
                         else:
-                                new_tokens_Counter[new_tokens] = freq
+                                new_couples_Counter[new_tokens] = freq
 
-                return new_tokens_Counter
+                return new_couples_Counter
 
         def train(self, text, vocab_length=256, verbose=False, save=False, name: str=None):
                 if self.name:
@@ -126,6 +136,7 @@ class RegexTok(BaseTok):
                                 print(f"Finished Training at: {checkpoint - real_start:.4f} seconds")
 
                         if save:
+                                self.vocab_size = vocab_length # Sets the vocab size for the tokenizer if training is successful
                                 folder.mkdir(parents=True)
                                 self._save(name=name)
                         
@@ -135,6 +146,19 @@ class RegexTok(BaseTok):
 
         def register_special_tokens(self, special_tokens: dict):
                 self.special_tokens = special_tokens
+
+                # Saving potentially new special tokens to the metadata for tokenizer, only works when calling an existing tokenizer
+                if self.name:
+                        try:
+                                with open(f"{self.folder}\\{self.name}\\payload.json", 'r', encoding="utf-8") as f:
+                                        data = json.load(f)
+                        except: data = {}
+
+                        data["special_tokens"] = special_tokens
+
+                        with open(f"{self.folder}\\{self.name}\\payload.json", 'w', encoding="utf-8") as f:
+                                data = json.dump(data, f)
+                
                 self.special_tokens_reverse = {k: v for v, k in special_tokens.items()}
 
         def decode(self, ids, vocab=None):
@@ -172,7 +196,7 @@ class RegexTok(BaseTok):
 
                 return enc_tokens
 
-        def encode(self, text, allowed_special="none"):
+        def encode(self, text, allowed_special: str="none"):
                 special = None
 
                 # Deciding if there are special tokens or not.
@@ -182,7 +206,7 @@ class RegexTok(BaseTok):
                         special = {}
                 elif allowed_special == "none-raise":
                         special = {}
-                        assert all(x not in text for x in self.special_tokens)
+                        assert all(x not in text for x in self.special_tokens), "Special tokens exist in instance."
                 elif isinstance(allowed_special, set):
                         special = {k:v for k, v in self.special_tokens.items() if k in allowed_special}
                 else:

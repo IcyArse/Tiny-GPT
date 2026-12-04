@@ -1,21 +1,31 @@
-from Tokenizer.RegexTokenizer import RegexTok
+from RegexTokenizer import RegexTok
+import numpy as np
 
 tok = RegexTok("TinyStories-tk1-10k")
 
-with open("data\\TinyStoriesDataSets\\TinyStories-train-sample-500M.txt", 'r', encoding="utf-8") as f:
-        text = f.read()
+# with open("data\\shakesphere-tiny.txt", 'r', encoding="utf-8") as f:
+#         text = f.read()
+
+#enc = tok.encode(text)
 
 # / Training
-# tok.register_special_tokens({"<|endoftext|>": 50000})
-# tok.train(text=text, vocab_length=1000, verbose=True, save=True, name="Name")
-
-enc = tok.encode(text)
+# tok.register_special_tokens({"hello": 6969})
+# tok.train(text=text, vocab_length=300, verbose=True, save=True, name="Name")
 
 # / Alternatively:
+# i = 0
 # enc = list()
-# with open("data\\TinyStoriesDataSets\\TinyStories-train-sample-1B.txt", 'r', encoding="utf-8") as f: 
+# with open("data\\TinyStoriesDataSets\\1B\\1B.txt", 'r', encoding="utf-8") as f: 
 #         for line in f:
+#                 print(i)
+#                 i += 1
 #                 enc.extend(tok.encode(line))
 
-print(len(enc))
-print(list(tok.vocab.items())[-100:])
+# np.save("data\\TinyStoriesDataSets\\1B\\1B_Tokens.npy", enc)
+# print("Tokens Saved!")
+
+# print(len(enc))
+print(tok.special_tokens, tok.vocab_size)
+print(tok.encode("HELLOO MY BABY GIRL 123123 def() : 12334 123 '''''' hello", allowed_special="true"))
+print(tok.decode(tok.encode("HELLOO MY BABY GIRL 123123 def() : 12334 123 '''''' hello", allowed_special="true")))
+#print(list(tok.vocab.items())[-100:])
