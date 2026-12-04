@@ -3,9 +3,9 @@ fineweb/
 data/TinyStoriesDataSets/*
 
 # Allow certain small clips of tiny stories data set.
-!data/TinyStoriesDataSets/TinyStories-train-sample-5M.txt
-!data/TinyStoriesDataSets/TinyStories-train-sample-15M.txt
-!data/TinyStoriesDataSets/TinyStories-train-sample-50M.txt
+!data/TinyStoriesDataSets/5M/
+!data/TinyStoriesDataSets/15M/
+!data/TinyStoriesDataSets/50M/
 
 # bi-gram model, since I have a repo dedicated to it
 bigram.py
