@@ -2,7 +2,7 @@ Hi, I started on this journey of making my own tokenizer -> GPT to try and teach
 
 I have been successful in just that, you can find the log of me teaching myself these concepts in all the jupyter notebooks withing the repo.
 They're very messy, but if you can make sense of it they might be of help. I don't think I bring anything new to this field, other than
-maybe connecting my own inhouse tokenizer to the custom made GPT, in this branch/repo you'll find the simplest version of gpt.
+maybe connecting my own inhouse tokenizer to the custom made GPT, in this branch/repo you'll find the simplest version of gpt. However, I'm coming back to this GPT to make it better and potentially add more modern architecture to it along the way. For starters, to-do list will be to improve learning-rate implementations, encoder-decoder architecture, ways to add limitations to the model, and I'm very interested in the newly proposed sleep framework(this will probably be in far future.)
 
 Raw code download capable of generating not very sensible text, after being trained on the Shakespeare dataset(I have spelled Shakespeare wrong everywhere, just ignore it)
 But very capable of learning and to be scalled with your machine and whatever data you give to it. It also contains a "tokenizer_calls.py" file
