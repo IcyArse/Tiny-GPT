@@ -1,5 +1,6 @@
 import pickle
 import json
+import numpy as np
 from pathlib import Path
 
 class BaseTok():
@@ -48,3 +49,26 @@ class BaseTok():
                 with open(f"{folder}\\payload.json", 'w') as f:
                         data = {"vocab_size": self.vocab_size, "special_tokens": self.special_tokens}
                         json.dump(data, f, indent=4)
+
+        def tokenize(self, path: str, verbose: bool=False):
+                i = 0
+                enc = list()
+                tokens_path = path.split('.')[0] + "_Tokens.npy"
+
+                if not Path(tokens_path).is_file():
+                        
+                        with open(path, 'r', encoding="utf-8") as f: 
+                                if verbose:
+                                        print("Tokenization started...")
+                                for line in f:
+                                        if verbose:
+                                                print("On line: ", i)
+                                                i += 1
+                                        enc.extend(self.encode(line, allowed_special="true"))
+
+                        if self.vocab_size > 65535:
+                                np.save(tokens_path, np.array(enc, dtype=np.uint32))
+                        else:
+                                np.save(tokens_path, np.array(enc, dtype=np.uint16))
+
+                return np.load(tokens_path).astype(np.int64)

@@ -1,6 +1,7 @@
 # Big data files
 fineweb/
 data/TinyStoriesDataSets/*
+test.ipynb
 
 # Allow certain small clips of tiny stories data set.
 !data/TinyStoriesDataSets/5M/

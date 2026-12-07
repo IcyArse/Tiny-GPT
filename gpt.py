@@ -9,33 +9,31 @@ start = time.perf_counter()
 # hyperparameters
 batch_size = 64 # number of instances processed in parallel
 block_size = 256 # maximum context length for predictions
-layers = 4 # Number of times each block of transformer is stacked
+layers = 6 # Number of times each block of transformer is stacked
 training_iters = 5000 # Number of times we run training
-learning_rate = 1e-4 # learning rate for our optimizer(how aggresively the .grad is changed.)
+learning_rate = 6e-5 # learning rate for our optimizer(how aggresively the .grad is changed.)
 eval_interval = 500 
 eval_iters = 200
 n_embd = 384
-n_attention_heads = 4
+n_attention_heads = 6
 dropout = 0.2 # Value percentage for how many nodes dropout will disengage every forward-backward pass(right now: 20%).
 # -----------------
 
-text_gen = ""
+save_output = False
+output_text = ""
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print("Cuda:", True) if torch.cuda.is_available() else print("Cuda:", False)
 
 torch.manual_seed(1337) # Setting seed for random generation for consistent testing
 
-with open("data\\shakesphere-tiny.txt", 'r', encoding="utf-8") as f:
-        text = f.read()
-
-# All the unique characters that occur in our data
-vocab_size = 1000
+data = "data\\shakesphere-tiny.txt"
 
 # Tokenizer
 tok = RegexTok("Shakesphere-tk1-1k")
+vocab_size = tok.vocab_size
 
 # Data: Train and test splits
-data_tokens = torch.tensor(tok.encode(text), dtype=torch.long)
+data_tokens = torch.from_numpy(tok.tokenize(data))
 n = int(0.9 * len(data_tokens))
 train_data = data_tokens[:n]
 val_data = data_tokens[n:]
@@ -217,7 +215,8 @@ for steps in range(training_iters):
                 s = f"Step {steps}: train loss: {esm_losses['train']:.4f}, val loss: {esm_losses['val']:.4f}"
                 print(s)
 
-                text_gen = text_gen + s + " \n"
+                if save_output:
+                        output_text = output_text + s + " \n"
         
         x_batch, y_batch = get_batch('train') # getting a new batch of datta
 
@@ -226,20 +225,20 @@ for steps in range(training_iters):
         loss.backward() # evaluate the new gradient for all the parameters, torch works in reverse and traces error back to every single W&B in every layer
         optimizer.step() # using the gradients to update our parameters, loops through the list of tensors. Altering each weight value according to it's '.grad'
 
-esm_losses = estimate_loss()
+esm_losses = estimate_loss() # Estimated for after the final training steps, before generation.
 s = f"Step {steps}: train loss: {esm_losses['train']:.4f}, val loss: {esm_losses['val']:.4f}"
-text_gen = text_gen + s + " \n"
 print(s)
 print(loss.item())
 
 context = torch.zeros((1,1), dtype=torch.long, device=device) # 1 x 1 tensor which contains a 0, to kick off the generation.
 text_dec = tok.decode(m.generate(context, max_new_tokens=10000)[0].tolist())
-text_gen = text_gen + str(loss.item()) + "\n" + text_dec
 
-print(text_dec[-200:])
+print(text_dec[-1000:])
 
-with open("output-logs\\gpt\\6l6h_384_256T64B_gpt_Shakespeare-1k.txt", "w+") as f:
-        f.write(text_gen)
+if save_output:
+        with open("output-logs\\gpt\\6l6h_384_256T64B_gpt_Shakespeare-1k.txt", "w+") as f:
+                output_text = output_text + s + " \n" + str(loss.item()) + "\n" + text_dec
+                f.write(output_text)
 
 checkpoint = time.perf_counter()
 print(f"TIME: {checkpoint - start:.4f} seconds")
