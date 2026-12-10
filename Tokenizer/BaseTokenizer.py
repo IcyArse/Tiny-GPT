@@ -50,7 +50,7 @@ class BaseTok():
                         data = {"vocab_size": self.vocab_size, "special_tokens": self.special_tokens}
                         json.dump(data, f, indent=4)
 
-        def tokenize(self, path: str, verbose: bool=False):
+        def tokenize(self, path: str, special: str='true', verbose: bool=False):
                 i = 0
                 enc = list()
                 tokens_path = path.split('.')[0] + "_Tokens.npy"
@@ -64,9 +64,9 @@ class BaseTok():
                                         if verbose:
                                                 print("On line: ", i)
                                                 i += 1
-                                        enc.extend(self.encode(line, allowed_special="true"))
+                                        enc.extend(self.encode(line, allowed_special=special))
 
-                        if self.vocab_size > 65535:
+                        if self.vocab_size > 32767:
                                 np.save(tokens_path, np.array(enc, dtype=np.uint32))
                         else:
                                 np.save(tokens_path, np.array(enc, dtype=np.uint16))
