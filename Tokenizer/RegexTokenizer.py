@@ -13,7 +13,7 @@ class RegexTok(BaseTok):
                 self.pattern_compile = re.compile(self.pattern)
                 self.tokens = {}
                 self.allow_special = False
-                self.special_tokens = {}
+                self.special_tokens = None
                 self.special_tokens_reverse = {}
                 self.vocab_size = None
 
@@ -37,6 +37,18 @@ class RegexTok(BaseTok):
                                         self.vocab_size = data["vocab_size"]
                                         self.special_tokens = data["special_tokens"]
                                         self.special_tokens_reverse = {k: v for v, k in self.special_tokens.items()}
+                                        if self.special_tokens:
+                                                special_vocab = max(self.special_tokens.values())
+                                                if special_vocab > self.vocab_size + 1000:
+                                                        print("""
+                                                        Warning: Special tokens are too far from normal tokenizer vocab. 
+                                                        Performance will be effected drastically.
+                                                        (Special token values can be easily manipulated from payload.json in tokenizer insatances)
+                                                        """)
+
+                                                # For the off chance that someone wants to keep special tokens off, and shave off the unnecessary vocab size
+                                                self.vocab_size_NONSPECIAL = self.vocab_size 
+                                                self.vocab_size = special_vocab + 1 # Takes account for special tokens in vocab size.
                         else:
                                 raise ValueError("Tokenizer doesn't exists.")
                 else:

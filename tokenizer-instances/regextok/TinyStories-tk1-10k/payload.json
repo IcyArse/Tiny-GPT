@@ -1,6 +1,6 @@
 {
         "vocab_size": 10000,
         "special_tokens": {
-                "<|endoftext|>": 50000
+                "<|endoftext|>": 10001
         }
 }

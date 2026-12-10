@@ -10,33 +10,38 @@ start = time.perf_counter()
 batch_size = 64 # number of instances processed in parallel
 block_size = 256 # maximum context length for predictions
 layers = 6 # Number of times each block of transformer is stacked
-training_iters = 5000 # Number of times we run training
-learning_rate = 6e-5 # learning rate for our optimizer(how aggresively the .grad is changed.)
+training_iters = 7000 # Number of times we run training
+learning_rate = 3e-4 # learning rate for our optimizer(how aggresively the .grad is changed.)
 eval_interval = 500 
 eval_iters = 200
-n_embd = 384
+n_embd = 180
 n_attention_heads = 6
 dropout = 0.2 # Value percentage for how many nodes dropout will disengage every forward-backward pass(right now: 20%).
 # -----------------
 
-save_output = False
+save_output = True
 output_text = ""
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print("Cuda:", True) if torch.cuda.is_available() else print("Cuda:", False)
 
 torch.manual_seed(1337) # Setting seed for random generation for consistent testing
 
-data = "data\\shakesphere-tiny.txt"
+data = r"data\\TinyStoriesDataSets\\15M\\15M.txt"
 
 # Tokenizer
-tok = RegexTok("Shakesphere-tk1-1k")
+tok = RegexTok("TinyStories-tk1-10k")
 vocab_size = tok.vocab_size
 
 # Data: Train and test splits
-data_tokens = torch.from_numpy(tok.tokenize(data))
-n = int(0.9 * len(data_tokens))
-train_data = data_tokens[:n]
-val_data = data_tokens[n:]
+tokens = torch.from_numpy(tok.tokenize(data))
+
+assert tokens.min() >= 0 and tokens.max() < vocab_size, (
+    f"Token range [{tokens.min()}, {tokens.max()}] exceeds vocab_size {vocab_size}. Your encoded tokens contains special tokens, but using NONSPECIAL vocab size."
+)
+
+n = int(0.9 * len(tokens))
+train_data = tokens[:n]
+val_data = tokens[n:]
 
 # Loading data in batches
 def get_batch(split):
@@ -236,7 +241,7 @@ text_dec = tok.decode(m.generate(context, max_new_tokens=10000)[0].tolist())
 print(text_dec[-1000:])
 
 if save_output:
-        with open("output-logs\\gpt\\6l6h_384_256T64B_gpt_Shakespeare-1k.txt", "w+") as f:
+        with open("output-logs\\gpt\\6l6h_384_256T64B_gpt_TS1B-10k.txt", "w+") as f:
                 output_text = output_text + s + " \n" + str(loss.item()) + "\n" + text_dec
                 f.write(output_text)
 
